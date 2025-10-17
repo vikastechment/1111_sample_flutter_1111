@@ -87,6 +87,20 @@ flutter gen-l10n --arb-dir=l10n --output-dir=lib/l10n
 flutter test
 ```
 
+## CI/CD (Android APK Artifact)
+
+This repo includes a GitHub Actions workflow that builds Release artifacts and uploads them on each push/PR to `main`.
+
+- Workflow: `.github/workflows/build-artifacts.yml`
+- Artifacts:
+  - `build/app/outputs/flutter-apk/app-release.apk`
+  - `build/app/outputs/bundle/release/app-release.aab` (optional)
+
+To trigger manually, use the "Run workflow" button under the Actions tab.
+
+Notes:
+- APK is unsigned. For signing, add a keystore and Gradle signing config, then pass `--release` with signing or configure in `android/app/build.gradle.kts`.
+
 ## Platform Notes
 
 - iOS/macOS: Ensure correct signing if building on device. The sample uses default settings suitable for simulator.

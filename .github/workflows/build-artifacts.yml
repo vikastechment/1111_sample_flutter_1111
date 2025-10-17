@@ -1,0 +1,105 @@
+name: Build Artifacts
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  android-apk:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Build Android APK (release, unsigned)
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  # android-aab:
+  #   name: Android AppBundle
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout
+  #       uses: actions/checkout@v4
+
+  #     - name: Set up Java
+  #       uses: actions/setup-java@v4
+  #       with:
+  #         distribution: 'temurin'
+  #         java-version: '17'
+
+  #     - name: Set up Flutter
+  #       uses: subosito/flutter-action@v2
+  #       with:
+  #         channel: 'stable'
+
+  #     - name: Flutter pub get
+  #       run: flutter pub get
+
+  #     - name: Build Android AppBundle (release, unsigned)
+  #       run: flutter build appbundle --release
+
+  #     - name: Upload AAB artifact
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: android-aab-${{ github.sha }}
+  #         path: build/app/outputs/bundle/release/app-release.aab
+
+  # ios-ipa:
+  #   name: iOS IPA (requires signing)
+  #   runs-on: macos-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: subosito/flutter-action@v2
+  #       with:
+  #         channel: 'stable'
+  #     - run: flutter pub get
+  #     - run: flutter build ipa --release # signing credentials required
+  #     - uses: actions/upload-artifact@v4
+  #       with:
+  #         name: ios-ipa-${{ github.sha }}
+  #         path: build/ios/ipa/*.ipa
+
+  # windows-exe:
+  #   name: Windows EXE
+  #   runs-on: windows-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: subosito/flutter-action@v2
+  #       with:
+  #         channel: 'stable'
+  #     - run: flutter config --enable-windows-desktop
+  #     - run: flutter pub get
+  #     - run: flutter build windows --release
+  #     - uses: actions/upload-artifact@v4
+  #       with:
+  #         name: windows-zip-${{ github.sha }}
+  #         path: build/windows/runner/Release/**
+
+
