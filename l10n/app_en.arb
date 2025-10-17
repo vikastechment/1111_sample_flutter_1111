@@ -1,0 +1,16 @@
+{
+  "appTitle": "Sample Flutter App",
+  "loginTitle": "Login",
+  "usernameLabel": "Username",
+  "passwordLabel": "Password",
+  "loginButton": "Sign in",
+  "requiredField": "This field is required",
+  "homeTitle": "Dashboard",
+  "logoutButton": "Logout",
+  "totalOrders": "Total Orders",
+  "totalRevenue": "Total Revenue",
+  "avgOrderValue": "Avg. Order Value",
+  "priceGraphTitle": "Price (dummy)"
+}
+
+

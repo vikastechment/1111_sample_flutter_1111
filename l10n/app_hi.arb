@@ -1,0 +1,16 @@
+{
+  "appTitle": "नमूना फ्लटर ऐप",
+  "loginTitle": "लॉगिन",
+  "usernameLabel": "उपयोगकर्ता नाम",
+  "passwordLabel": "पासवर्ड",
+  "loginButton": "साइन इन",
+  "requiredField": "यह फ़ील्ड आवश्यक है",
+  "homeTitle": "डैशबोर्ड",
+  "logoutButton": "लॉगआउट",
+  "totalOrders": "कुल ऑर्डर",
+  "totalRevenue": "कुल राजस्व",
+  "avgOrderValue": "औसत ऑर्डर मूल्य",
+  "priceGraphTitle": "कीमत (डमी)"
+}
+
+
